@@ -31,7 +31,6 @@ itself is in the [carrier's guide](https://github.com/hryvinskyi/magento2-delive
 Run the commands in the Magento root directory, as the user who owns the Magento files.
 
 ```bash
-composer config repositories.delivery-services-parcel-class vcs https://github.com/hryvinskyi/magento2-delivery-services-parcel-class.git
 composer require hryvinskyi/magento2-delivery-services-parcel-class:"^1.0"
 bin/magento module:enable Hryvinskyi_Base Hryvinskyi_AdminUi Hryvinskyi_UiFormElements Hryvinskyi_DeliveryServicesApi Hryvinskyi_DeliveryServices Hryvinskyi_DeliveryServicesAdminUi Hryvinskyi_DeliveryServicesParcelClass
 bin/magento setup:upgrade
@@ -39,8 +38,6 @@ bin/magento setup:di:compile  # production mode only
 bin/magento setup:static-content:deploy -f  # production mode only
 bin/magento cache:flush
 ```
-
-The first command tells Composer to read the package from this repository.
 
 Check that the module is on:
 
@@ -158,7 +155,6 @@ Both interfaces are marked `@api`. Declare the package in your module's `compose
 
 | What you see | Cause | Fix |
 |---|---|---|
-| `Root composer.json requires hryvinskyi/magento2-delivery-services-parcel-class, it could not be found in any version, there may be a typo in the package name.` | Composer does not know this repository. | Run the `composer config` command from [Installation](#installation). |
 | `Row 2: enter the length, width and height of "L" in centimetres, each a number above zero, for example 17 or 12.5.` | A side is empty, zero or not a number. | Correct the row and save again. Use a point in decimals. |
 | `Row 3: the parcel class "s" is already listed in an earlier row.` | Two rows have the same code. Letter case and the spaces around a code do not count. | Give one of them another code. |
 | A product keeps its own dimensions. | No attribute is chosen, or the product's value is not the code of a listed class and no default class is chosen. | Compare the value with the code. For a dropdown, compare the Admin label of the option. |
@@ -172,7 +168,6 @@ carrier cannot evaluate such a rule, and it stops offering the services the rule
 ```bash
 bin/magento module:disable Hryvinskyi_DeliveryServicesParcelClass
 composer remove hryvinskyi/magento2-delivery-services-parcel-class
-composer config --unset repositories.delivery-services-parcel-class
 bin/magento setup:upgrade
 bin/magento setup:di:compile  # production mode only
 bin/magento setup:static-content:deploy -f  # production mode only
