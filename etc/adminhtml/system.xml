@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="carriers">
+            <group id="deliveryservices">
+                <field id="parcel_classes" translate="label comment" type="text" sortOrder="102" showInDefault="1"
+                       showInWebsite="1" showInStore="0">
+                    <label>Parcel Classes</label>
+                    <comment>The standard boxes the shop ships in. A product of a listed class has the length, width and height of its box for every delivery rule, whatever its own dimension attributes say.</comment>
+                    <frontend_model>Hryvinskyi\DeliveryServicesParcelClass\Block\Adminhtml\Form\Field\ParcelClasses</frontend_model>
+                    <backend_model>Hryvinskyi\DeliveryServicesParcelClass\Model\Config\Backend\ParcelClasses</backend_model>
+                </field>
+                <field id="parcel_class_attribute" translate="label comment" type="select" sortOrder="104"
+                       showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Parcel Class Attribute</label>
+                    <comment>The product attribute whose value is the code of a parcel class. While no attribute is chosen, or no parcel class is listed, products keep their own dimensions.</comment>
+                    <source_model>Hryvinskyi\DeliveryServices\Model\Config\Source\ProductAttributes</source_model>
+                </field>
+                <field id="parcel_class_default" translate="label comment" type="select" sortOrder="106"
+                       showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Products without a parcel class</label>
+                    <comment>For products whose attribute is empty or names a class that is not listed. A parcel class: such a product counts as that box. No default class: its dimensions stay what its own attributes say, or unknown. Save a new parcel class first to choose it here.</comment>
+                    <source_model>Hryvinskyi\DeliveryServicesParcelClass\Model\Config\Source\DefaultParcelClass</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

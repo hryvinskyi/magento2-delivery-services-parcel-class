@@ -1,0 +1,19 @@
+parameters:
+    level: 10
+    paths:
+        - .
+    excludePaths:
+        - vendor (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+        - ../../../../dev/tests/integration/framework/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/ActionInterfaceFactory.php
+        - Test/phpstan/generated/CatalogueInterfaceFactory.php
+        - Test/phpstan/generated/ParcelClassInterfaceFactory.php
+        - Test/phpstan/generated/ProductPhysicalDataInterfaceFactory.php
+        - Test/phpstan/generated/RuleInterfaceFactory.php
+        - Test/phpstan/generated/ServiceInterfaceFactory.php
+    scanDirectories:
+        - ../../../../generated/code
+        - ../../../../dev/tests/integration/framework

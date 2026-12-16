@@ -1,0 +1,37 @@
+{
+    "name": "hryvinskyi/magento2-delivery-services-parcel-class",
+    "description": "Parcel classes for the delivery-services carrier: products ship in a shop's standard boxes, a product's class supplies its dimensions, and a rule can charge per started box volume.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0||~8.4.0||~8.5.0",
+        "hryvinskyi/magento2-delivery-services": "^1.0",
+        "hryvinskyi/magento2-delivery-services-admin-ui": "^1.0",
+        "hryvinskyi/magento2-delivery-services-api": "^1.0",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-store": "*",
+        "psr/log": "*"
+    },
+    "require-dev": {
+        "magento/module-catalog": "*",
+        "magento/module-eav": "*",
+        "magento/module-quote": "*",
+        "magento/module-shipping": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\DeliveryServicesParcelClass\\": ""
+        }
+    }
+}
